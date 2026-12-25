@@ -1,0 +1,11 @@
+--- src/daesim_treecell/tree.py	2026-12-25 13:38:11.514738690 +1100
++++ /root/claude-science-work/claude-042486f3/.cache/treecopy/daesim_treecell_ic/tree.py	2026-12-25 13:47:55.596360753 +1100
+@@ -267,7 +267,7 @@
+         sR = min(short-sL, 0.9*self.Cr); self.Cr -= sR
+         unmet = short-sL-sR
+         # water bucket
+-        ic = min(rain, 0.2*LAI); W = self.th*self.dz
++        ic = min(rain, getattr(self, 'ic_per_lai', 0.2)*LAI); W = self.th*self.dz
+         lam = 4098*0.6108*np.exp(17.27*Tm/(Tm+237.3))/(Tm+237.3)**2
+         pet = max(1.26*lam/(lam+0.066)*0.46*srad/2.45, 0)
+         dry = 0.5*self.th_wp[0]*self.dz[0]; fc = self.th_fc*self.dz

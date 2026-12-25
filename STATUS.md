@@ -8,18 +8,25 @@ Updated 25 December 2026.
   precipitation (measured eucalypt canopy store 0.33–0.65 mm; 8.0–10.4% intercepted,
   481–494 mm/yr reaching the soil). See README.
 
-## In progress, branch `plan/tree-growth-effective-rain`
+## Done on branch `plan/tree-growth-effective-rain` (draft PR #2)
 
-- Plan approved for a ten-year tree-growth comparison under four effective-rain scenarios:
-  [docs/plan_tree_growth_effective_rain.md](docs/plan_tree_growth_effective_rain.md).
-  Runs DAESimTreeCell (aa3a6be, DAESIM 4d889a6) for the four farm parts, with the canopy,
-  litter and dynamic-infiltration filter from pysoilwater, and this repo's TOPMODEL for seasonal
-  soil water. Not started computing at the time of writing.
+- Plan: [docs/plan_tree_growth_effective_rain.md](docs/plan_tree_growth_effective_rain.md).
+- Results: [docs/tree_growth_effective_rain/REPORT.md](docs/tree_growth_effective_rain/REPORT.md),
+  with figures, tables, the notebook of every cell run, the batch script and the one-line
+  interception switch used on a copy of DAESimTreeCell's `tree.py`.
+- Findings: no hourly rain exceeds any cell's infiltration cap, so infiltration excess and the
+  wick (S2, S3) add nothing at hourly resolution; interception by the existing canopy and litter
+  takes 17–27% of rain in treed cells, lowers root-zone water in every month and recharge by
+  24 mm/yr, and leaves planted trees 0.27–1.12 m shorter by end 2025 in the forested parts.
+- Runs stop at 31 Dec 2025: SILO's 2026 data need an email username.
 
 ## Next
 
-1. Carry out the plan above and push its figures, table and report to this branch.
-2. Still open from earlier: `docs/avonside_effective_rain.png` and
+1. Rerun with 2026 weather once a SILO username (email) is given.
+2. Drive storm-scale runs with the 6-minute radar series to test infiltration excess and the wick.
+3. Check the README's canopy number: 8.0–10.4% at 55% cover equals the closed-canopy
+   14.5–18.9% times cover, which may scale cover twice. This run fitted drying to match it.
+4. Still open from earlier: `docs/avonside_effective_rain.png` and
    `data/effective_precip/avonside_effective_precip.csv` carry the superseded 3 mm canopy result
    and await regeneration.
 
